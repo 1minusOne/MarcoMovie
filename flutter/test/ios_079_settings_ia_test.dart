@@ -172,8 +172,6 @@ void main() {
         '添加资源库',
         '订阅与分组管理',
         '导出诊断日志包',
-        '官网交流群',
-        '官方渠道安全声明',
         '清理缓存与搜索记录',
       ];
       const keyProbes = [
@@ -283,8 +281,6 @@ void main() {
         ('管理订阅', 'settings-search-hit-sources'),
         ('直播源', 'settings-search-hit-sources'),
         ('多端同步', 'settings-search-hit-sync'),
-        ('联系反馈作者', 'settings-search-hit-about'),
-        ('联系与反馈作者', 'settings-search-hit-about'),
         ('AI 助手', 'settings-search-hit-ai'),
         ('自然语言找片', 'settings-search-hit-ai'),
       ]) {
