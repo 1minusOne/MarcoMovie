@@ -13625,47 +13625,6 @@ class _AdaptiveShellState extends State<AdaptiveShell>
                     ),
                 ],
               ),
-              const SizedBox(height: 22),
-              AppleGroupedSection(
-                header: '联系反馈与官方交流',
-                footer: OfficialChannelInfo.antiTamperWarning,
-                children: [
-                  Builder(
-                    builder: (rowCtx) => _buildSettingsQuickActionRow(
-                      key: const ValueKey('settings-author-socials'),
-                      icon: CupertinoIcons.person_crop_circle_badge_checkmark,
-                      iconBgColor: AppleColors.systemPink,
-                      title: '联系反馈作者（各社媒账号名）',
-                      subtitle: OfficialChannelInfo.authorSocialSummary,
-                      trailingText: '复制',
-                      onTap: () =>
-                          _copyAuthorSocialName(originContext: rowCtx),
-                    ),
-                  ),
-                  Builder(
-                    builder: (rowCtx) => _buildSettingsQuickActionRow(
-                      key: const ValueKey('settings-official-community'),
-                      icon: CupertinoIcons.chat_bubble_2_fill,
-                      iconBgColor: AppleColors.systemGreen,
-                      title: '官网交流群',
-                      subtitle: OfficialChannelInfo.officialCommunityUrl,
-                      trailingText: '打开官网',
-                      onTap: () =>
-                          _openOfficialCommunityLink(originContext: rowCtx),
-                    ),
-                  ),
-                  _buildSettingsQuickActionRow(
-                    key: const ValueKey('settings-official-notice'),
-                    icon: CupertinoIcons.shield_lefthalf_fill,
-                    iconBgColor: AppleColors.systemOrange,
-                    title: '官方渠道安全声明',
-                    subtitle:
-                        '认准 Marco 官网 ${OfficialChannelInfo.officialWebsiteDisplay}',
-                    trailingText: '查看',
-                    onTap: _openOfficialNoticeDialogFromSettings,
-                  ),
-                ],
-              ),
             ],
           ),
         ),
@@ -14757,7 +14716,7 @@ class _AdaptiveShellState extends State<AdaptiveShell>
       SettingsPane(
         'about',
         '关于与更新',
-        '版本与软件更新、支持开发者、新手引导、诊断日志与联系反馈（${OfficialChannelInfo.authorSocialName}）',
+        '版本与软件更新、新手引导、诊断日志',
         CupertinoIcons.info_circle_fill,
         systemGray,
         sectionGroup: 'ia-general',
@@ -14765,17 +14724,8 @@ class _AdaptiveShellState extends State<AdaptiveShell>
           '检查更新',
           '检查版本更新',
           '软件更新',
-          '打开官方下载站',
-          '捐赠',
-          '赞助',
-          '支持开发者',
-          '打赏',
           '重新查看新手引导',
           '导出诊断日志包',
-          '联系反馈作者',
-          '联系与反馈作者',
-          '官网交流群',
-          '官方渠道安全声明',
         ],
         content: stack([
           const Padding(
@@ -14805,10 +14755,6 @@ class _AdaptiveShellState extends State<AdaptiveShell>
             embedded: true,
             autoCheck: false,
           ),
-          const SizedBox(height: 20),
-          IosSupportDeveloperCard(
-            urlOpener: widget.onOpenExternalUrlForTest,
-          ),
           const SizedBox(height: 24),
           IosSettingsGroup(
             header: '帮助与诊断',
@@ -14829,48 +14775,6 @@ class _AdaptiveShellState extends State<AdaptiveShell>
                 title: '导出诊断日志包',
                 showChevron: true,
                 onTap: () => _exportDiagnosticsBundle(context),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          IosSettingsGroup(
-            header: '联系反馈与官方交流',
-            footer: OfficialChannelInfo.antiTamperWarning,
-            dividerIndent: 18,
-            children: [
-              Builder(
-                builder: (rowCtx) => IosSettingsRow(
-                  key: const ValueKey('ios-settings-author-socials'),
-                  icon: CupertinoIcons.person_crop_circle_badge_checkmark,
-                  iconColor: AppleColors.systemPink,
-                  title: '联系反馈作者（各社媒账号名）',
-                  subtitle: OfficialChannelInfo.authorSocialSummary,
-                  subtitleMaxLines: 2,
-                  trailingText: '复制',
-                  onTap: () => _copyAuthorSocialName(originContext: rowCtx),
-                ),
-              ),
-              Builder(
-                builder: (rowCtx) => IosSettingsRow(
-                  key: const ValueKey('ios-settings-official-community'),
-                  icon: CupertinoIcons.chat_bubble_2_fill,
-                  iconColor: AppleColors.systemGreen,
-                  title: '官网交流群',
-                  subtitle: OfficialChannelInfo.officialCommunityUrl,
-                  showChevron: true,
-                  onTap: () =>
-                      _openOfficialCommunityLink(originContext: rowCtx),
-                ),
-              ),
-              IosSettingsRow(
-                key: const ValueKey('ios-settings-official-notice'),
-                icon: CupertinoIcons.shield_lefthalf_fill,
-                iconColor: AppleColors.systemOrange,
-                title: '官方渠道安全声明',
-                subtitle:
-                    '认准官网 ${OfficialChannelInfo.officialWebsiteDisplay}',
-                showChevron: true,
-                onTap: _openOfficialNoticeDialogFromSettings,
               ),
             ],
           ),

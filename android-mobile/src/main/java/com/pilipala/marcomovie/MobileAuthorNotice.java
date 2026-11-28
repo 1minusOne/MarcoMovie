@@ -225,7 +225,19 @@ final class MobileAuthorNotice {
      * closes (or immediately if skipped / unable to display).
      */
     static boolean maybeShowFirstLaunch(final MainActivity a, final Runnable onAfterDismiss) {
+        // Author-contact/feedback notice removed by downstream repackaging request.
+        // Keep the continuation contract intact so onboarding/intro still runs.
         final Runnable continueOnce = singleShot(onAfterDismiss);
+        if (isActivityGone(a)) {
+            continueOnce.run();
+            return false;
+        }
+        continueOnce.run();
+        return false;
+    }
+
+    static boolean maybeShowFirstLaunchDisabled(
+            final MainActivity a, final Runnable onAfterDismiss) {
         if (isActivityGone(a)) {
             return false;
         }

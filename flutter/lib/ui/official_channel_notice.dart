@@ -228,6 +228,25 @@ Future<bool> showOfficialChannelNoticeDialog(
   Future<bool> Function()? onConfirm,
   bool barrierDismissible = false,
 }) async {
+  // Author-contact/feedback notice removed by downstream repackaging request.
+  // Still invoke onConfirm so the "seen" preference and post-update token are
+  // persisted, keeping the caller's first-run flow intact.
+  if (onConfirm != null) {
+    try {
+      await onConfirm();
+    } catch (e) {
+      debugPrint('OfficialChannelNotice persist failed (continuing): $e');
+    }
+  }
+  return true;
+}
+
+Future<bool> _showOfficialChannelNoticeDialogDisabled(
+  BuildContext context, {
+  Future<bool> Function(Uri uri)? urlOpener,
+  Future<bool> Function()? onConfirm,
+  bool barrierDismissible = false,
+}) async {
   activeAppleModalSheetCount.value++;
   try {
     final result = await showCupertinoDialog<bool>(
@@ -1021,6 +1040,25 @@ class _IosSupportDeveloperCardState extends State<IosSupportDeveloperCard> {
 /// 2. Official website as sole authentic update channel (`官网为唯一更新渠道`)
 /// 3. Sincere developer note & optional sponsorship link (`温情致谢与自愿赞助`).
 Future<bool> showPostUpdateWelcomeDialog(
+  BuildContext context, {
+  required String version,
+  Future<bool> Function(Uri uri)? urlOpener,
+  Future<bool> Function()? onConfirm,
+  bool barrierDismissible = false,
+}) async {
+  // Post-update author/feedback notice removed by downstream repackaging
+  // request; persist the "seen" state via onConfirm and continue.
+  if (onConfirm != null) {
+    try {
+      await onConfirm();
+    } catch (e) {
+      debugPrint('PostUpdateWelcomeDialog persist failed: $e');
+    }
+  }
+  return true;
+}
+
+Future<bool> _showPostUpdateWelcomeDialogDisabled(
   BuildContext context, {
   required String version,
   Future<bool> Function(Uri uri)? urlOpener,

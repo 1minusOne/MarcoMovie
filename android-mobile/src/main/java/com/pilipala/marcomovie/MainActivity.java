@@ -1519,7 +1519,6 @@ public final class MainActivity extends Activity {
                                             () -> clearStartupBootGuard(getCacheDir()), 3500);
                                     if (!privateMode) {
                                         CloudSyncDialog.pullOnStartup(MainActivity.this);
-                                        CrashReportDialog.maybePromptOnStartup(MainActivity.this);
                                         if (priorBootCrashes < 2) {
                                             ui.postDelayed(
                                                     () ->
@@ -1537,20 +1536,6 @@ public final class MainActivity extends Activity {
                                         toast("检测到连续异常退出，已自动清理临时缓存");
                                     } else if (priorBootCrashes == 1) {
                                         toast("检测到上次异常退出，已自动清理临时缓存");
-                                    } else if (!privateMode
-                                            && MobileAuthorNotice.shouldShowFirstLaunch(
-                                                    MainActivity.this)) {
-                                        MobileAuthorNotice.maybeShowFirstLaunch(
-                                                MainActivity.this,
-                                                () -> {
-                                                    if (!privateMode
-                                                            && OnboardingScreen.shouldShow(
-                                                                    MainActivity.this)) {
-                                                        showOnboarding(false);
-                                                    } else if (layoutIntro && isTvDevice()) {
-                                                        StartupIntro.show(MainActivity.this);
-                                                    }
-                                                });
                                     } else if (!privateMode
                                             && OnboardingScreen.shouldShow(MainActivity.this)) {
                                         showOnboarding(false);
