@@ -77,12 +77,25 @@ class WindowsPostUpdateNoticePrefs {
   }
 }
 
-/// Presents the Windows post-update sincere donation, anti-scam, and
-/// official-sole-channel dialog.
-///
-/// Returns `true` when the user dismisses via the confirm button (fail-open if
-/// [onConfirm] persistence fails so the notice never traps the user).
+/// Author-contact/feedback, official-community and donation notice removed by
+/// downstream repackaging request. The original dialog body is retained below as
+/// disabled dead code but is never shown.
 Future<bool> showWindowsPostUpdateNoticeDialog(
+  BuildContext context, {
+  bool isUpgrade = true,
+  String versionLabel = '',
+  Future<bool> Function(Uri uri)? urlOpener,
+  Future<bool> Function()? onConfirm,
+  bool barrierDismissible = false,
+}) async {
+  // Author-contact/feedback notice removed by downstream repackaging request.
+  if (onConfirm != null) {
+    await onConfirm();
+  }
+  return true;
+}
+
+Future<bool> showWindowsPostUpdateNoticeDialogDisabled(
   BuildContext context, {
   bool isUpgrade = true,
   String versionLabel = '',

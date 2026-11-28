@@ -1331,11 +1331,6 @@ public final class MainActivity extends Activity {
                                     } else if (!privateMode
                                             && OnboardingScreen.shouldShow(MainActivity.this)) {
                                         showOnboarding(false);
-                                    } else if (!privateMode
-                                            && isTvDevice()
-                                            && TvOfficialNotice.shouldShowOnLaunch(
-                                                    MainActivity.this)) {
-                                        TvOfficialNotice.showFirstLaunchDialog(MainActivity.this);
                                     } else if (layoutIntro && isTvDevice()) {
                                         StartupIntro.show(MainActivity.this);
                                     }
@@ -2536,17 +2531,6 @@ public final class MainActivity extends Activity {
                                         () -> {
                                             if (current != null) {
                                                 restore(current);
-                                            }
-                                            if (!isReplay
-                                                    && !privateMode
-                                                    && isTvDevice()
-                                                    && TvOfficialNotice.shouldShowOnLaunch(
-                                                            MainActivity.this)) {
-                                                ui.post(
-                                                        () ->
-                                                                TvOfficialNotice
-                                                                        .showFirstLaunchDialog(
-                                                                                MainActivity.this));
                                             }
                                         });
                             }

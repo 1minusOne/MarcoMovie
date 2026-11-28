@@ -2041,10 +2041,6 @@ extension _WindowsShell on _AdaptiveShellState {
         padding: EdgeInsets.fromLTRB(pad, 8, pad, 24),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           _windowsHeading('设置', actions: [
-            WinButton('联系与反馈',
-                key: const ValueKey('windows-settings-contact-header-btn'),
-                icon: CupertinoIcons.chat_bubble_2,
-                onPressed: _openOfficialNoticeDialogFromSettings),
             WinButton('检查更新',
                 icon: CupertinoIcons.arrow_down_circle,
                 onPressed: _showUpdateCheckSheet),
@@ -2172,52 +2168,6 @@ extension _WindowsShell on _AdaptiveShellState {
                 icon: CupertinoIcons.sparkles,
                 onTap: () => _openOnboardingRoute(isReplay: true)),
         ]),
-        const SizedBox(height: 22),
-        WinSettingsGroup(
-          header: '联系反馈与官方交流',
-          footer: OfficialChannelInfo.antiTamperWarning,
-          children: [
-            Builder(
-              builder: (rowCtx) => WinSettingsRow(
-                key: const ValueKey('windows-settings-author-socials'),
-                title: '联系反馈作者（各社媒账号名）',
-                subtitle: OfficialChannelInfo.authorSocialSummary,
-                value: '复制',
-                icon: CupertinoIcons.person_crop_circle_badge_checkmark,
-                onTap: () => _copyAuthorSocialName(originContext: rowCtx),
-              ),
-            ),
-            Builder(
-              builder: (rowCtx) => WinSettingsRow(
-                key: const ValueKey('windows-settings-official-community'),
-                title: '官网交流群',
-                subtitle: OfficialChannelInfo.officialCommunityUrl,
-                value: '打开官网',
-                icon: CupertinoIcons.chat_bubble_2_fill,
-                onTap: () => _openOfficialCommunityLink(originContext: rowCtx),
-              ),
-            ),
-            Builder(
-              builder: (rowCtx) => WinSettingsRow(
-                key: const ValueKey('windows-settings-donate-support'),
-                title: '捐赠支持作者',
-                subtitle: 'Marco Movie 永久免费开源无广告，欢迎自愿请作者喝杯咖啡',
-                value: '前往捐赠',
-                icon: CupertinoIcons.heart_fill,
-                onTap: () => _openOfficialDonateLink(originContext: rowCtx),
-              ),
-            ),
-            WinSettingsRow(
-              key: const ValueKey('windows-settings-official-notice'),
-              title: '官方渠道安全声明',
-              subtitle:
-                  '认准 Marco 官网 ${OfficialChannelInfo.officialWebsiteDisplay}',
-              value: '查看',
-              icon: CupertinoIcons.shield_lefthalf_fill,
-              onTap: _openOfficialNoticeDialogFromSettings,
-            ),
-          ],
-        ),
       ]);
     if (_windowsSettings == '内容来源')
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

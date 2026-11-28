@@ -997,7 +997,7 @@ void main() {
   // =========================================================================
   group('P1-7: Separate notice-seen vs onboarding-done startup flows', () {
     testWidgets(
-      'Windows fresh install enters Onboarding after confirming notice',
+      'Windows fresh install enters Onboarding without contact notice',
       variant: TargetPlatformVariant.only(TargetPlatform.windows),
       (tester) async {
       PackageInfo.setMockInitialValues(
@@ -1022,9 +1022,8 @@ void main() {
 
       expect(
         find.byKey(const ValueKey('windows-post-update-notice-dialog')),
-        findsOneWidget,
+        findsNothing,
       );
-      await tester.tap(find.text('进入应用'));
       for (var i = 0; i < 8; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
