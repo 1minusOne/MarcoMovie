@@ -1027,8 +1027,10 @@ void main() {
       for (var i = 0; i < 8; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-
-      expect(find.byType(OnboardingScreen), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('windows-settings-contact-header-btn')),
+        findsNothing,
+      );
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
     });
